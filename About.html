@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Shaik Abdulla</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Hero About Section */
+        .about-hero {
+            padding: 120px 2rem 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .about-hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-hero-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 6px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* About Content */
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.65rem;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .education-year {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .education-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .education-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .gpa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .skills-description {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .skills-description p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-light);
+        }
+
+        .skills-bars {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .skill-bar {
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Next Page Navigation */
+        .next-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin-top: 4rem;
+        }
+
+        .next-page-content {
+            text-align: center;
+            color: white;
+        }
+
+        .next-page h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-page-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 2.5rem;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .next-page-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-container nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            .nav-container nav.active {
+                left: 0;
+            }
+
+            .nav-container nav ul {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .mobile-menu-btn.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-btn.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-hero-image {
+                width: 200px;
+                height: 200px;
+                font-size: 4rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: -1.65rem;
+            }
+
+            .next-page {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .about-content,
+            .skills-description,
+            .skills-bars {
+                padding: 2rem 1.5rem;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-circle">SA</div>
+                <span>Shaik Abdulla</span>
+            </a>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="About.html" class="active">About</a></li>
+                    <li><a href="Projects.html">Projects</a></li>
+                    <li><a href="Certifications.html">Certifications</a></li>
+                    <li><a href="contact1.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="about-hero-container">
+            <div class="about-hero-image">👨‍💻</div>
+            <h1>About Me</h1>
+            <p>Passionate MCA Student & Full Stack Developer dedicated to building innovative AI-powered solutions</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="about-content">
+            <p>
+                I am <span class="highlight-text">Shaik Abdulla</span>, currently pursuing Master of Computer Applications (MCA) at RGM College Of Engineering & Technology with an impressive <span class="highlight-text">8.85 SGPA</span>. I completed my B.Sc. (Computer Science) from St. Joseph's Degree College with <span class="highlight-text">8.56 GPA</span>, demonstrating consistent academic excellence throughout my educational journey.
+            </p>
+            <p>
+                I possess hands-on experience in <span class="highlight-text">Full Stack Web Development</span>, <span class="highlight-text">AI/ML-based applications</span>, and <span class="highlight-text">data analytics</span>. As a freelancer, I have successfully built multiple academic and professional projects for college students across different domains, integrating AI-driven solutions such as Smart Attendance using Face Recognition, Data Analysis Dashboards, and ML-powered automation systems.
+            </p>
+            <p>
+                During my academic journey, I have completed programming languages including <span class="highlight-text">Python, C, Java, PHP, and JavaScript</span>. I've built various projects ranging from mini calculators and pattern generators in C Programming to data visualization plots using Python libraries like Pandas and Matplotlib. I have also completed a two-month internship in Full Stack Web Development and earned certifications in Python, R Programming, and various web technologies.
+            </p>
+            <p>
+                I am passionate about technology, innovation, and continuous learning in the fields of <span class="highlight-text">Software Development, Artificial Intelligence, and Data Science</span>. My goal is to leverage my technical skills to create impactful solutions that solve real-world problems.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">February 2024</span>
+                <h3>Full Stack Web Development Internship</h3>
+                <p>
+                    Gained hands-on experience in responsive UI design, backend development, and project deployment. Learned various markup languages and frameworks including HTML5, CSS3, JavaScript, PHP, and MySQL. Developed proficiency in building complete web applications and earned recognition as <strong>Best Intern</strong> and <strong>Top Performer</strong> during the internship.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">June 2023</span>
+                <h3>Python for Data Science Training</h3>
+                <p>
+                    Completed comprehensive training in Python for Data Science at Coincent. Acquired in-depth knowledge of various Data Science concepts including data analysis, visualization, and machine learning. Gained hands-on experience by building different projects using Pandas, Matplotlib, NumPy, and other Python libraries. Enhanced skills in applying Python for data-driven decision making.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">May 2024</span>
+                <h3>C Programming (Linux Environment)</h3>
+                <p>
+                    Completed certified course focusing on understanding and visualizing the inner workings of computer systems including memory allocation, memory management, and system architecture. Learned to write complex and comprehensive programs in C, developing strong problem-solving skills and clean coding practices. Built projects including mini calculators, pattern generators, and area calculation programs using math commands.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">May 2021</span>
+                <h3>R Programming & Python Certification</h3>
+                <p>
+                    Successfully completed certifications in R Programming and Python, gaining expertise in statistical computing, data manipulation, and visualization. Learned to create plots to visualize data and perform statistical analysis for data-driven insights.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">January 2019</span>
+                <h3>Web Design Workshop</h3>
+                <p>
+                    Participated in a one-day workshop on Web Designing & Database. Learned to identify and implement front-end development to current web standards. Developed web pages using HTML, DHTML, and Cascading Style Sheets. Created dynamic web pages using JavaScript and understood basic concepts and applications of database systems including SQL queries and relational database design principles.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">May 2019</span>
+                <h3>IT/ITES Internship Program</h3>
+                <p>
+                    During my schooling time, participated in an IT/ITES internship program organized by the department. Learned about the inner workings of computers including all hardware components such as motherboard, processors, SMPS, RAM, and the functioning of all these parts. Gained practical knowledge of computer hardware assembly and troubleshooting.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">June 2018 - Present</span>
+                <h3>Microsoft Office Proficiency</h3>
+                <p>
+                    Developed proficiency in Microsoft Office suite with over 3 years of experience using Word, Excel, PowerPoint, Outlook, and Open Office. Expertise includes using SmartArt, performing page setup, text formatting, and editing functions. With Excel, mastered basic to advanced formulas, data linking, pivot tables, charts, and data analysis tools essential for professional work.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">My Education</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <span class="education-year">2024 - 2026</span>
+                <h3>Master of Computer Applications</h3>
+                <h4>RGM College Of Engineering & Technology, Nandyal</h4>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">JNTUA Anantapur</p>
+                <div class="gpa-badge">
+                    <span>⭐</span>
+                    <span>8.85 SGPA</span>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <span class="education-year">2021 - 2024</span>
+                <h3>B.Sc. Computer Science</h3>
+                <h4>St. Joseph's Degree College, Kurnool</h4>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Rayalaseema University</p>
+                <div class="gpa-badge">
+                    <span>⭐</span>
+                    <span>8.56 GPA</span>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <span class="education-year">2019 - 2021</span>
+                <h3>Intermediate (MPC)</h3>
+                <h4>A.P. Model School & Junior College</h4>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Pamulapadu</p>
+                <div class="gpa-badge">
+                    <span>⭐</span>
+                    <span>8.79 GPA</span>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <span class="education-year">2019</span>
+                <h3>Secondary School Certificate</h3>
+                <h4>A.P. Model School</h4>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Pamulapadu - State Board</p>
+                <div class="gpa-badge">
+                    <span>⭐</span>
+                    <span>9.0 GPA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skills-description">
+                <p>
+                    Hi! I am a very interested and passionate learner when it comes to new things that help grow my career in the IT field. I acquired these skills during my graduation and various professional training programs.
+                </p>
+                <p>
+                    Programming is a skill best acquired by practice, and I am interested in learning new things and technologies to develop my skills for my career. I believe in continuous improvement and hands-on experience to master any technology.
+                </p>
+            </div>
+
+            <div class="skills-bars">
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>MS Office</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>C Programming</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 60%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Python</span>
+                        <span>50%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Web Development</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 30%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="next-page">
+        <div class="next-page-content">
+            <h2>Explore My Projects</h2>
+            <a href="Projects.html" class="next-page-btn">
+                View Projects
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright © 2024 Shaik Abdulla | Powered by Shaik Abdulla</p>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item, .education-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+        // Complete Particle System for About Page Hero
+(function() {
+    // Particle creation function
+    const createParticle = () => {
+        const hero = document.querySelector('.about-hero');
+        if (!hero) return;
+        
+        const particle = document.createElement('div');
+        const size = Math.random() * 4 + 2;
+        const duration = Math.random() * 3 + 2;
+        
+        particle.className = 'floating-particle';
+        particle.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            background: rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3});
+            border-radius: 50%;
+            left: ${Math.random() * 100}%;
+            bottom: -10px;
+            pointer-events: none;
+            animation: particleRise ${duration}s linear forwards;
+        `;
+        
+        hero.appendChild(particle);
+        setTimeout(() => particle.remove(), duration * 1000);
+    };
+    
+    // Add particle animation styles
+    if (!document.getElementById('particle-styles')) {
+        const style = document.createElement('style');
+        style.id = 'particle-styles';
+        style.textContent = `
+            @keyframes particleRise {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) translateX(${Math.random() * 100 - 50}px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    // Start particle generation
+    setInterval(createParticle, 300);
+})();
+    </script>
+</body>
+</html>
